@@ -183,7 +183,29 @@ fun CepScreen(modifier: Modifier = Modifier) {
                         )
                     )
 
-                    IconButton( onClick = { /* TODO */ } ) {
+                    IconButton( onClick = {
+                        var call = RetrofitFactory().getEnderecoService().getEnderecoByCep(
+                            cep = cepState
+                        )
+
+                        call.enqueue(object: Callback<Endereco> {
+                            override fun onResponse(
+                                call: Call<Endereco>,
+                                response: Response<Endereco>
+                            ) {
+                                listaEndereco = listOf(response.body()!!)
+                            }
+
+                            override fun onFailure(
+                                call: Call<Endereco>,
+                                t: Throwable
+                            ) {
+                                Log.i("TESTE", "${t.message}")
+                            }
+
+                        })
+
+                    } ) {
                         Icon(
                             imageVector = Icons.Default.Search,
                             contentDescription = ""
@@ -199,6 +221,8 @@ fun CepScreen(modifier: Modifier = Modifier) {
             items(listaEndereco) {
                 CardEndereco(it)
             }
+
+            // item { CardEndereco(endereco) }
         }
     }
 }
@@ -206,11 +230,13 @@ fun CepScreen(modifier: Modifier = Modifier) {
 @Composable
 fun CardEndereco(endereco: Endereco) {
     Card(
-        modifier = Modifier.fillMaxWidth()
+        modifier = Modifier
+            .fillMaxWidth()
             .padding(bottom = 4.dp)
     ) {
         Column(
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier
+                .fillMaxWidth()
                 .padding(8.dp)
         ) {
             Text(text = "CEP: ${endereco.cep}")
