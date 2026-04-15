@@ -7,14 +7,14 @@ import retrofit2.http.Path
 
 interface EnderecoServico {
     @GET("{cep}/json/")
-    fun getEnderecoByCep(@Path(value = "cep") cep: String): Call<Endereco>
+    suspend fun getEnderecoByCep(@Path(value = "cep") cep: String): Endereco
 
     @GET("{uf}/{cidade}/{rua}/json/")
-    fun getEnderecosByUfCidadeRua(
+    suspend fun getEnderecosByUfCidadeRua(
         @Path(value = "uf") uf: String,
         @Path(value = "cidade") cidade: String,
         @Path(value = "rua") rua: String
-    ): Call<List<Endereco>>
+    ): List<Endereco>
 
 
 }
